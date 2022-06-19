@@ -1,16 +1,20 @@
 下記手順を行った。
 ```
+mkdir ${WHERE}
 cd ${WHERE}
 curl -s -o index.html -L 'https://osdn.net/projects/gauche/lists/archive/devel-jp/'
 
 for F in `grep Gzip index.html | sed -e 's/^.*href..//' -e 's/".*$//'`
 do
-  curl -s -O -L 'https://osdn.net/projects/gauche/lists/archive/devel-jp/${F}'
+  curl -s -O -L 'https://osdn.net/projects/gauche/lists/archive/devel-jp/'${F}
 done
 
 for F in `ls *gz`
 do
   gzip -d $F
+  TXT=`echo $F|sed 's/.gz$//'`
+  nkf $TXT > foo.tmp
+  mv foo.tmp $TXT
 done
 
 count=0
@@ -20,9 +24,5 @@ do
   sepcnt=`grep -a -e '^From ' $F |wc -l`
   count=`expr $count + $sepcnt`
 done
-for F in `ls 0*`
-do
-  nkf $F > foo.tmp
-  mv foo.tmp $F
-done
+rm *.txt *.html
 ```
