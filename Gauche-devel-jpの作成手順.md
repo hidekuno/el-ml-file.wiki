@@ -1,4 +1,6 @@
-下記手順を行った。
+https://osdn.net/projects/gauche/lists/archive/devel-jp/
+より提供されるアーカイブファイルから記事単位でファイル分割
+をする手順を示す。
 ```
 mkdir ${WHERE}
 cd ${WHERE}
